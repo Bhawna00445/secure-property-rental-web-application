@@ -1,0 +1,121 @@
+<!-- Bubbles Background -->
+<ul class="bg-bubbles">
+  <li></li><li></li><li></li><li></li><li></li>
+  <li></li><li></li><li></li><li></li><li></li>
+</ul>
+
+<div class="login-wrapper">
+
+  <!-- Left Panel -->
+  <div class="left-panel">
+    <div class="left-content">
+      <div class="owner-badge">
+        <span>🏢</span>
+        <span>OWNER PORTAL</span>
+      </div>
+      <h2 class="left-title">
+        List & Manage <br />
+        <span class="accent">Your Properties</span>
+      </h2>
+      <p class="left-desc">
+        Access your owner dashboard to manage listings, track inquiries,
+        and connect with potential buyers across the platform.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value">2,400+</div>
+          <div class="stat-label">Active Listings</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">14k+</div>
+          <div class="stat-label">Buyers Connected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="login-card">
+
+      <div class="card-header-section">
+        <div class="icon-badge">🔑</div>
+        <h1 class="card-title">Owner Sign In</h1>
+        <p class="card-subtitle">Welcome back! Access your property dashboard.</p>
+      </div>
+
+      <!-- Error -->
+      <div class="error-box" *ngIf="errorMsg">
+        ⚠️ {{ errorMsg }}
+      </div>
+
+      <!-- Form -->
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="owner@example.com"
+            required
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              class="form-input"
+            />
+            <button type="button" class="toggle-btn" (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Real Estate License No. <span class="optional">(Optional)</span></label>
+          <input
+            type="text"
+            [(ngModel)]="licenseNo"
+            name="licenseNo"
+            placeholder="e.g. REL-2024-XXXXX"
+            class="form-input"
+          />
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="loading">
+          {{ loading ? 'Signing in...' : 'Access Owner Dashboard →' }}
+        </button>
+
+      </form>
+
+      <p class="register-link">
+        Not registered? <a routerLink="/owner/register">Register as Owner</a>
+      </p>
+
+      <!-- Other Portals -->
+      <div class="other-portals">
+        <p class="portal-divider-label">OTHER PORTALS</p>
+        <div class="portal-links">
+          <a routerLink="/login" class="portal-link">User Login</a>
+          <a routerLink="/admin/login" class="portal-link">Admin Login</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

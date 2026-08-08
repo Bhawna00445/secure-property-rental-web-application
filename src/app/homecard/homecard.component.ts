@@ -9,11 +9,16 @@ import { Router } from '@angular/router';
   styleUrl: './homecard.component.css'
 })
 export class HomecardComponent {
-@Input() home?:Home
-constructor(private router:Router){}
+  @Input() home?: Home;
 
-explore(){
-  this.router.navigate(['/homeview', this.home?.id])
-}
+  constructor(private router: Router) {}
 
+  rent() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.router.navigate(['/rent', this.home?._id]);
+  }
 }

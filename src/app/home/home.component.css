@@ -1,562 +1,282 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap');
 
-body {
-    height: 3000px;
+body { min-height: 100vh; }
 
+.navbar { background-color: #333; width: 100%; }
+
+/* Login buttons in navbar */
+.navbar .btn-outline-light,
+.navbar .btn-outline-warning,
+.navbar .btn-outline-danger {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
 }
 
-/* navbar */
-.navbar {
-    background-color: #333;
-    width: 100%;
+.navbar .btn-outline-light:hover  { background-color: #fff; color: #333; }
+.navbar .btn-outline-warning:hover { background-color: #ffc107; color: #333; }
+.navbar .btn-outline-danger:hover  { background-color: #dc3545; color: #fff; }
+
+/* ── Hero / Jumbotron ─────────────────────────── */
+.jumbotron-section {
+  background-image: url('../../assets/home.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  height: 250px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-/* jumbotron */
-#jumbotron {
-    background-image: url( ../../assets/home.jpg);
-    height: 250px;
-    width: 100%;
-    background-size: cover;
+/* Dark overlay so text stays readable */
+.jumbotron-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
 }
 
-#jumbotron .display-4 {
-    color: #fff;
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-    padding-top: 80px;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, 1);
+/* Push text above the overlay */
+.jumbotron-section .container {
+  position: relative;
+  z-index: 1;
 }
 
-#jumbotron .display-4 span {
-    color: #FFFF99;
-    font-weight: bold;
+.jumbotron-section h1 {
+  color: #fff;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
 }
 
-#jumbotron .display-6 {
-    text-align: center;
-    font-size: 11px;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, 1);
-    color: #fff;
-    font-weight: bolder;
+.jumbotron-section h1 span {
+  color: #FFFF99;
+  font-weight: bold;
+}
+
+.jumbotron-section p {
+  text-align: center;
+  font-size: 11px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  color: #fff;
+  font-weight: bolder;
+  margin-bottom: 0;
+}
+
+/* section title */
+.section-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
 }
 
 /* home */
-#home img {
-    width: 100%;
-    box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.4);
-    border-radius: 20px 20px;
-}
-
-#home .homedes h1, main .homedes p {
-    justify-content: center;
-}
-
-#home .row {
-    padding-top: 20px;
-}
-#home .homedes h1 {
-    text-align: center;
-    font-size: 20px;
-}
-
-#home .homedes p {
-    text-align: center;
-    font-size: 12px;
-}
+#home img { width: 100%; box-shadow: 2px 2px 2px 1px rgba(0,0,0,0.4); border-radius: 20px; }
+#home .homedes h1, main .homedes p { justify-content: center; }
+#home .row { padding-top: 20px; }
+#home .homedes h1 { text-align: center; font-size: 20px; }
+#home .homedes p { text-align: center; font-size: 12px; }
 
 /* about */
-#about {
-    background-color: #333;
-    padding: 30px;
-    margin-top: 30px;
-}
-
-#about .wrap {
-    display: flex;
-    align-items: center;
-}
-
-#about img {
-    width: 35px;
-}
-
-#about p {
-    font-size: 15px;
-    margin-top: 20px;
-    margin-left: 10px;
-    width: fit-content;
-}
-
-#about span {
-    font-size: 12px;
-}
-
-#about .col {
-    background-color: #fff;
-    margin: 10px;
-    border-radius: 20px 20px;
-}
+#about { background-color: #333; padding: 30px; margin-top: 30px; }
+#about .wrap { display: flex; align-items: center; }
+#about img { width: 35px; }
+#about p { font-size: 15px; margin-top: 20px; margin-left: 10px; width: fit-content; }
+#about span { font-size: 12px; }
+#about .col { background-color: #fff; margin: 10px; border-radius: 20px; }
 
 /* product */
-#product {
-    margin-bottom: 70px;
+#product { margin-bottom: 70px; }
+#product .card { margin: 10px; }
+#product a.btn { margin-bottom: 20px; padding-bottom: 10px; }
+#product a.btn1 { font-size: 12px; background-color: #0d6efd; }
+#product a.btn:hover { background-color: #0d6efd; }
+#product h1 { font-size: 20px; }
+#product div.prodp { font-size: 13px; }
+#product .card { box-shadow: 1px 1px 1px 1px rgba(0,0,0,0.05); }
+#product .card img { width: 100%; }
+#product .card-body h5 { font-size: 18px; }
+#product .card-body .card-text { font-size: 12px; }
+#product .card-body a.btn { font-size: 10px; }
+
+/* footer / contact */
+footer#contact {
+  background-color: #1a1a2e;
+  width: 100%;
+  padding: 48px 0 28px;
 }
 
-#product .card {
-    margin: 10px;
+footer#contact h4 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
 }
 
-#product a.btn {
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+footer#contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-#product a.btn1 {
-    font-size: 12px;
-    background-color: #0d6efd;
+footer#contact ul li {
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 8px;
 }
 
-#product a.btn:hover {
-    background-color: #0d6efd;
+footer#contact a {
+  color: #93c5fd;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-#product h1 {
-    font-size: 20px;
+footer#contact a:hover { color: #fff; }
+
+.footer-copy {
+  color: #64748b;
+  font-size: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 16px;
 }
 
-#product div.prodp {
-    font-size: 13px;
-}
+/* cards */
+.card { transition: transform 0.2s ease-in-out; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+.card-body { font-family: 'Oswald', sans-serif; }
 
-#product div.prodcolp {
-    padding-bottom: 10px;
-}
-
-#product .card {
-    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.05);
-}
-
-#product .card img {
-    width: 100%;
-}
-
-#product .card-body h5 {
-    font-size: 18px;
-}
-
-#product .card-body .card-text {
-    font-size: 12px;
-}
-
-#product .card-body a.btn {
-    font-size: 10px;
-}
-
-/* contact */
-#contact {
-    background-image: url( ../../assets/chome.jpg);
-    background-size: cover;
-    width: 100%;
-    height: 600px;
-    position: relative;
-    z-index: 2;
-}
-
-#contact .btn {
-    color: #000;
-    border-color: rgb(167, 167, 167);
-    background-color: #fff;
-    margin: 0;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    width: 150px;
-    height: 40px;
-}
-
-#contact .btn:hover {
-    color: #fff;
-    background-image: url( ../../assets/star.jpg);
-}
-
-/* footer */
-footer {
-    background-color: #fff;
-    width: 100%;
-    height: 300px;
-}
-
-footer .col {
-    margin: 50px 0;
-}
-
-footer ul {
-    list-style: none;
-}
-
-footer a {
-    text-decoration: none;
-    color: #333;
-}
-
-footer .fa {
-    margin: 5px;
-    font-size: 35px;
-}
-
-footer .footlast ul li {
-    display: inline-block;
-}
-
-footer .footlast h4 {
-    margin-left: 35px;
-}
-
-/* media query */
-
+/* ===== RESPONSIVE ===== */
 @media (min-width: 576px) {
-    /* jumbotron */
-    #jumbotron {
-        height: 400px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 0;
-    }
-
-    #jumbotron .display-4 {
-        font-size: 32px;
-    }
-
-    #jumbotron .display-6 {
-        font-size: 18px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 170px;
-        height: 43px;
-    }
-
-    /* about */
-    #about img {
-        width: 38px;
-    }
-
-    #about p {
-        font-size: 16px;
-    }
-
-    #about span {
-        font-size: 13px;
-    }
-
-    /* product */
-    #product .card-body h5 {
-        font-size: 19px;
-    }
-
-    #product .card-body .card-text {
-        font-size: 13px;
-    }
-
-    #product .card-body a.btn {
-        font-size: 11px;
-    }
-
-    #product a.btn1 {
-        font-size: 14px;
-    }
-
-    #product h1 {
-        font-size: 23px;
-    }
-
-    #product div.prodp {
-        font-size: 14px;
-    }
+  .jumbotron-section { height: 400px; }
+  .jumbotron-section h1 { font-size: 32px; }
+  .jumbotron-section p { font-size: 18px; }
+  #contact .btn { width: 170px; height: 43px; }
+  #about img { width: 38px; }
+  #about p { font-size: 16px; }
+  #about span { font-size: 13px; }
+  #product .card-body h5 { font-size: 19px; }
+  #product .card-body .card-text { font-size: 13px; }
+  #product .card-body a.btn { font-size: 11px; }
+  #product a.btn1 { font-size: 14px; }
+  #product h1 { font-size: 23px; }
+  #product div.prodp { font-size: 14px; }
 }
 
 @media (min-width: 768px) {
-    #jumbotron {
-        height: 500px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 0;
-    }
-
-    #jumbotron .display-4 {
-        font-size: 40px;
-    }
-
-    #jumbotron .display-6 {
-        font-size: 20px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 200px;
-        height: 45px;
-    }
-
-    /* product */
-    #product .card-body h5 {
-        font-size: 22px;
-    }
-
-    #product .card-body .card-text {
-        font-size: 15px;
-    }
-
-    #product .card-body a.btn {
-        font-size: 13px;
-    }
-
-    #product a.btn1 {
-        font-size: 15px;
-    }
-
-    #product h1 {
-        font-size: 25px;
-    }
-
-    #product div.prodp {
-        font-size: 15px;
-    }
+  .jumbotron-section { height: 500px; }
+  .jumbotron-section h1 { font-size: 40px; }
+  .jumbotron-section p { font-size: 20px; }
+  #contact .btn { width: 200px; height: 45px; }
+  #product .card-body h5 { font-size: 22px; }
+  #product .card-body .card-text { font-size: 15px; }
+  #product .card-body a.btn { font-size: 13px; }
+  #product a.btn1 { font-size: 15px; }
+  #product h1 { font-size: 25px; }
+  #product div.prodp { font-size: 15px; }
 }
 
 @media (min-width: 992px) {
-    /* navbar */
-    .navbar {
-        background-color: transparent;
-    }
-
-    .navbar-brand, .nav-link {
-        font-weight: bold;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 1.5);
-    }
-
-    /* jumbotron */
-    #jumbotron {
-        height: 600px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 0;
-        margin-top: -60px;
-    }
-
-    #jumbotron .display-4 {
-        color: #fff;
-        text-align: left;
-        font-weight: bold;
-        padding-top: 250px;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 1.5);
-    }
-
-    #jumbotron .display-4 span {
-        color: #FFFF99;
-        font-weight: bold;
-    }
-
-    #jumbotron .display-6 {
-        font-size: 25px;
-        text-align: left;
-        text-shadow: 1px 1px 1px rgba(0, 0, 0, 1.5);
-        color: #fff;
-        font-weight: bolder;
-    }
-
-    /* home */
-    #home .row {
-        margin-top: 50px;
-    }
-
-    #home .homedes h1 {
-        text-align: left;
-        font-size: 28px;
-    }
-
-    #home .homedes p {
-        text-align: left;
-        font-size: 15px;
-    }
-
-    /* about */
-    #about img {
-        width: 43px;
-    }
-
-    #about p {
-        font-size: 17px;
-    }
-
-    #about span {
-        font-size: 13px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 230px;
-        height: 48px;
-    }
+  .navbar { background-color: transparent; }
+  .navbar-brand, .nav-link { font-weight: bold; text-shadow: 1px 1px 1px rgba(0,0,0,1.5); }
+  .jumbotron-section { height: 600px; margin-top: -60px; }
+  .jumbotron-section h1 { text-align: left; font-size: 48px; }
+  .jumbotron-section p  { font-size: 25px; text-align: left; }
+  #home .row { margin-top: 50px; }
+  #home .homedes h1 { text-align: left; font-size: 28px; }
+  #home .homedes p  { text-align: left; font-size: 15px; }
+  #about img { width: 43px; }
+  #about p { font-size: 17px; }
+  #contact .btn { width: 230px; height: 48px; }
 }
-
 
 @media (min-width: 1200px) {
-    /* jumbotron */
-    #jumbotron {
-        height: 750px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 0;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        margin-top: -60px;
-    }
-
-    #jumbotron .display-4 {
-        padding-top: 300px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 250px;
-        height: 50px;
-    }
+  .jumbotron-section { height: 750px; margin-top: -60px; background-attachment: fixed; }
+  #contact .btn { width: 250px; height: 50px; }
 }
+
 @media (min-width: 1400px) {
-    /* jumbotron */
-    #jumbotron {
-        height: 850px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 0;
-        margin-top: -60px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 280px;
-    }
-
-    /* product */
-    #product h1 {
-        font-size: 27px;
-    }
-
-    #product div.prodp {
-        font-size: 16px;
-    }
-
-    /* about */
-    #about img {
-        width: 46px;
-    }
-
-    #about p {
-        font-size: 18px;
-    }
-
-    #about span {
-        font-size: 14px;
-    }
+  .jumbotron-section { height: 850px; margin-top: -60px; }
+  #contact .btn { width: 280px; }
+  #product h1 { font-size: 27px; }
+  #product div.prodp { font-size: 16px; }
+  #about img { width: 46px; }
+  #about p { font-size: 18px; }
+  #about span { font-size: 14px; }
 }
 
 @media (min-width: 1800px) {
-    /* jumbotron */
-    #jumbotron {
-        height: 850px;
-        width: 100%;
-        background-size: cover;
-        background-position: 0 -300px;
-        margin-top: -60px;
-    }
-
-    #jumbotron .display-4 {
-        padding-top: 350px;
-    }
-
-    /* home */
-    #home .homedes {
-        padding-left: 20px;
-    }
-
-    #home .homeimg {
-        padding-right: 20px;
-    }
-
-    #home .homedes h1 {
-        text-align: left;
-        font-size: 40px;
-    }
-
-    #home .homedes p {
-        text-align: left;
-        font-size: 20px;
-    }
-
-    /* about */
-    #about img {
-        width: 50px;
-    }
-
-    #about p {
-        font-size: 20px;
-    }
-
-    #about span {
-        font-size: 15px;
-    }
-
-    /* contact */
-    #contact .btn {
-        width: 300px;
-    }
-
-    /* product */
-    #product h1 {
-        font-size: 30px;
-    }
-
-    #product div.prodp {
-        font-size: 17px;
-    }
-
+  .jumbotron-section { height: 850px; margin-top: -60px; background-position: center -300px; }
+  #home .homedes { padding-left: 20px; }
+  #home .homeimg { padding-right: 20px; }
+  #home .homedes h1 { text-align: left; font-size: 40px; }
+  #home .homedes p  { text-align: left; font-size: 20px; }
+  #about img { width: 50px; }
+  #about p { font-size: 20px; }
+  #about span { font-size: 15px; }
+  #contact .btn { width: 300px; }
+  #product h1 { font-size: 30px; }
+  #product div.prodp { font-size: 17px; }
 }
-.createdown{
-    width: 100%;
-    height: 80px;
-    background-color:#c31a1a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    border-block: 3px solid rgb(94, 141, 171);
-    font-weight:200;
-    margin-top: 36px;
-    text-decoration: wavy;
-    text-transform: capitalize;
-    text-emphasis-color:inherit;
-    text-shadow: 1px 1px 1px rgb(110, 86, 143);
-    color: #fff;
-  }
+.navbar .btn-outline-light {
+  border-color: rgba(255,255,255,0.8) !important;
+  color: #fff !important;
+  background: rgba(255,255,255,0.1);
+}
 
-.createdown img {
-    width: 50px;
-    height: 50px;
-  }
+.navbar .btn-outline-light:hover {
+  background: rgba(255,255,255,0.25) !important;
+  color: #fff !important;
+}
+.navbar-nav .btn-outline-light {
+  border: 1.5px solid #fff !important;
+  color: #fff !important;
+  background: rgba(0,0,0,0.3) !important;
+  backdrop-filter: blur(4px);
+}
 
-  .card {
-    transition: transform 0.2s ease-in-out;
+.navbar-nav .btn-outline-light:hover {
+  background: rgba(255,255,255,0.2) !important;
+  color: #fff !important;
+}
+@media (min-width: 992px) {
+  .navbar-nav .nav-link {
+    color: #fff !important;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
   }
+}
+.btn.btn-outline-light.btn-sm {
+  border: 2px solid #fff !important;
+  color: #fff !important;
+  background: rgba(0,0,0,0.4) !important;
+  padding: 6px 16px !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-  }
-
-  .card-body {
-    font-family: 'Oswald', sans-serif;
-  }
+.btn.btn-outline-light.btn-sm:hover {
+  background: rgba(255,255,255,0.25) !important;
+  color: #fff !important;
+} 
+.navbar { background-color: #333 !important; }
+.navbar { background-color: #fff !important; }
+.navbar .nav-link { color: #333 !important; }
+.navbar .navbar-brand { color: #333 !important; }
+.navbar .btn-outline-light { 
+  border-color: #333 !important; 
+  color: #333 !important; 
+}
+header {
+  position: relative;
+  z-index: 1000;
+}

@@ -1,0 +1,102 @@
+<div class="rent-wrapper">
+  <p> property: {{ property?.homeName }}</p>
+
+  <!-- Back button -->
+  <button class="back-btn" (click)="goBack()">
+    ← Back to Listings
+  </button>
+
+  <!-- Loading -->
+  <div class="loading-box" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading property details…</p>
+  </div>
+
+  <!-- Success -->
+  <div class="success-card" *ngIf="submitted">
+    <div class="success-icon">✅</div>
+    <h2>Enquiry Submitted!</h2>
+    <p>Your rental enquiry for <strong>{{ property?.homeName }}</strong> has been sent to the owner. They will contact you shortly.</p>
+    <button class="btn-back-home" (click)="goBack()">Back to Listings</button>
+  </div>
+
+  <!-- Main content -->
+  <div class="rent-layout" *ngIf="!loading && !submitted">
+
+    <!-- Property Summary Card -->
+    <div class="prop-card" *ngIf="property">
+      <div class="prop-img-wrap">
+        <img [src]="property.src || 'https://placehold.co/600x300/e2e8f0/94a3b8?text=No+Image'" [alt]="property.homeName" />
+      </div>
+      <div class="prop-info">
+        <h2 class="prop-name">{{ property.homeName }}</h2>
+        <div class="prop-meta">
+          <span *ngIf="property.location">📍 {{ property.location }}</span>
+          <span *ngIf="property.type">🏠 {{ property.type }}</span>
+          <span *ngIf="property.bedrooms">🛏 {{ property.bedrooms }} Bed</span>
+          <span *ngIf="property.bathrooms">🚿 {{ property.bathrooms }} Bath</span>
+        </div>
+        <div class="prop-price" *ngIf="property.price">{{ property.price }}</div>
+        <p class="prop-desc" *ngIf="property.description">{{ property.description }}</p>
+        <div class="owner-row" *ngIf="property.ownerName">
+          <span class="owner-label">Listed by</span>
+          <span class="owner-name">{{ property.ownerName }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enquiry Form -->
+    <div class="form-card">
+      <div class="form-header">
+        <h3>🔑 Rental Enquiry</h3>
+        <p>Fill in your details and we'll connect you with the owner.</p>
+      </div>
+
+      <div class="error-box" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+
+      <div class="form-group">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" [(ngModel)]="form.name" placeholder="Your full name" />
+      </div>
+
+      <div class="form-group">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" [(ngModel)]="form.email" placeholder="your@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" [(ngModel)]="form.phone" placeholder="+91 XXXXX XXXXX" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Move-in Date <span class="req">*</span></label>
+          <input type="date" [(ngModel)]="form.moveInDate" />
+        </div>
+        <div class="form-group">
+          <label>Duration <span class="req">*</span></label>
+          <select [(ngModel)]="form.duration">
+            <option value="">Select duration</option>
+            <option value="1 month">1 Month</option>
+            <option value="3 months">3 Months</option>
+            <option value="6 months">6 Months</option>
+            <option value="1 year">1 Year</option>
+            <option value="2+ years">2+ Years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea [(ngModel)]="form.message" rows="3"
+          placeholder="Any questions or special requirements…"></textarea>
+      </div>
+
+      <button class="submit-btn" (click)="onSubmit()" [disabled]="submitting">
+        {{ submitting ? 'Submitting…' : '🚀 Submit Enquiry' }}
+      </button>
+    </div>
+
+  </div>
+</div>

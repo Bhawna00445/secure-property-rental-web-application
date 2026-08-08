@@ -8,28 +8,27 @@ import { Observable } from 'rxjs';
 })
 export class ModelserviceService {
 
-  url:string="http://localhost:8080/"
+  url: string = "http://localhost:8080/api/properties"; // ← changed this
 
-  constructor(private http:HttpClient) { }
+  constructor(private http: HttpClient) { }
 
-  getModel(id:number):Observable<Home>{
-    return this.http.get<Home>(this.url+id);
-  }
-
-  deleteModel(id:number){
-    return this.http.delete(this.url+id);
-  }
-
-  addModel(model:Home):Observable<Home>{
-    return this.http.post<Home>(this.url,model);
-  }
-
-  updateModel(model:Home):Observable<Home>{
-    return this.http.post<Home>(this.url,model);
-  }
-
-  getAllModel():Observable<Home[]>{
+  getAllModel(): Observable<Home[]> {
     return this.http.get<Home[]>(this.url);
   }
 
+  addModel(model: Home): Observable<Home> {
+    return this.http.post<Home>(this.url, model);
+  }
+
+  getModel(id: string): Observable<Home> {  // ← changed id type to string
+    return this.http.get<Home>(`${this.url}/${id}`);
+  }
+
+  deleteModel(id: string) {  // ← changed id type to string
+    return this.http.delete(`${this.url}/${id}`);
+  }
+
+  updateModel(id: string, model: Home): Observable<Home> {  // ← fixed this
+    return this.http.put<Home>(`${this.url}/${id}`, model);
+  }
 }

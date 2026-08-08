@@ -1,5 +1,5 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Home } from '../interface/home';
 import { ModelserviceService } from '../service/modelservice.service';
 
@@ -11,53 +11,34 @@ import { ModelserviceService } from '../service/modelservice.service';
 })
 export class HomeComponent implements OnInit {
   models: Home[] = [];
-  newHome: Home = {
-    homeName: '',
-    src: '',
-    description: '',
-    price: ''
-  };
-
-  modalRef?: BsModalRef;
+  currentYear = new Date().getFullYear();
 
   constructor(
-    private modalService: BsModalService,
-    private service: ModelserviceService
+    private service: ModelserviceService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
-    this.service.getAllModel().subscribe({
-      next: (data: Home[]) => (this.models = data),
-      error: (err) => console.log(err)
-    });
-  }
-
-  openModal(template: TemplateRef<any>) {
-    this.modalRef = this.modalService.show(template, { class: 'modal-lg modal-dialog-centered' });
-  }
-
-  addHome(): void {
-    if (!this.newHome.homeName || !this.newHome.src || !this.newHome.description || !this.newHome.price) {
-      alert("Please fill out all fields");
+    const token = localStorage.getItem('token');
+    if (!token) {
+      this.router.navigate(['/login'], { replaceUrl: true });
       return;
     }
-    this.service.addModel(this.newHome).subscribe({
-      next: (data: Home) => {
-        this.models.push(data);
-        this.modalRef?.hide();
-        this.resetForm();
+    this.loadProperties();
+  }
+
+  loadProperties(): void {
+    this.service.getAllModel().subscribe({
+      next: (data: Home[]) => {
+        this.models = data;
       },
-      error: (err) => console.log(err)
+      error: (err) => console.error('Error loading properties:', err)
     });
   }
 
-  resetForm() {
-    this.newHome = {
-      id: 0,
-      homeName: '',
-      src: '',
-      description: '',
-      price: ''
-    };
+  logout(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

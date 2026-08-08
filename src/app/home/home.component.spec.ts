@@ -1,23 +1,39 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Home } from '../interface/home';
+import { ModelserviceService } from '../service/modelservice.service';
 
-import { HomeComponent } from './home.component';
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.css'],
+  standalone: false
+})
+export class HomeComponent implements OnInit {
+  models: Home[] = [];
+  currentYear = new Date().getFullYear();
 
-describe('HomeComponent', () => {
-  let component: HomeComponent;
-  let fixture: ComponentFixture<HomeComponent>;
+  constructor(
+    private service: ModelserviceService,
+    private router: Router
+  ) {}
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [HomeComponent]
-    })
-    .compileComponents();
+  ngOnInit(): void {
+    this.loadProperties();
+  }
 
-    fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  loadProperties(): void {
+    this.service.getAllModel().subscribe({
+      next: (data: Home[]) => {
+        this.models = data;
+      },
+      error: (err) => console.error('Error loading properties:', err)
+    });
+  }
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  logout(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    this.router.navigate(['/login']);
+  }
+}

@@ -10,26 +10,29 @@ import { ModelserviceService } from '../service/modelservice.service';
   styleUrl: './homeview.component.css'
 })
 export class HomeviewComponent implements OnInit {
-  id:number=0;
-  home!:Home;
-  ngOnInit(): void {
+  id: string = '';   // ← changed from number to string
+  home!: Home;
 
-    this.actrouter.params.subscribe((param)=>{
+  ngOnInit(): void {
+    this.actrouter.params.subscribe((param) => {
       const idParam = param['id'];
       if (idParam) {
-        this.id = +idParam;
+        this.id = idParam;   // ← removed the + (which was converting to number)
         this.service.getModel(this.id).subscribe({
           next: (data: Home) => (this.home = data),
           error: (err) => console.log(err)
-        })
-    }});
-
+        });
+      }
+    });
   }
 
-  back(){
+  back() {
     this.router.navigate(['']);
   }
 
-  constructor(private actrouter:ActivatedRoute,private service:ModelserviceService,private router:Router){}
-
+  constructor(
+    private actrouter: ActivatedRoute,
+    private service: ModelserviceService,
+    private router: Router
+  ) {}
 }

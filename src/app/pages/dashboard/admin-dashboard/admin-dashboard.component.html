@@ -1,0 +1,256 @@
+<div class="adm-shell">
+
+  <!-- ── Top Nav ── -->
+  <nav class="adm-nav">
+    <div class="adm-nav-inner">
+      <div class="adm-nav-brand">
+        <svg class="adm-brand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        AdminPanel
+      </div>
+      <button class="adm-logout-btn" (click)="logout()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <div class="adm-hero">
+    <div class="adm-content-wrap">
+      <div>
+        <h1 class="adm-hero-title">Admin Dashboard</h1>
+        <p class="adm-hero-sub">Manage owners and property listings</p>
+      </div>
+      <div class="adm-stats-row">
+        <div class="adm-stat-card">
+          <span class="adm-stat-num">{{ pendingOwners.length }}</span>
+          <span class="adm-stat-lbl">Pending Owners</span>
+        </div>
+        <div class="adm-stat-card">
+          <span class="adm-stat-num">{{ pendingProperties.length }}</span>
+          <span class="adm-stat-lbl">Pending Props</span>
+        </div>
+        <div class="adm-stat-card">
+          <span class="adm-stat-num">{{ allProperties.length }}</span>
+          <span class="adm-stat-lbl">Total Listings</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tab Buttons ── -->
+  <div class="adm-tabs-bar">
+    <div class="adm-content-wrap">
+      <div class="adm-tabs">
+        <button
+          class="adm-tab"
+          [class.adm-tab--active]="activeTab === 'owners'"
+          (click)="activeTab = 'owners'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Pending Owners
+          <span class="adm-tab-badge" *ngIf="pendingOwners.length > 0">{{ pendingOwners.length }}</span>
+        </button>
+        <button
+          class="adm-tab"
+          [class.adm-tab--active]="activeTab === 'pending'"
+          (click)="activeTab = 'pending'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Pending Properties
+          <span class="adm-tab-badge" *ngIf="pendingProperties.length > 0">{{ pendingProperties.length }}</span>
+        </button>
+        <button
+          class="adm-tab"
+          [class.adm-tab--active]="activeTab === 'all'"
+          (click)="activeTab = 'all'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          All Listings
+          <span class="adm-tab-badge adm-tab-badge--purple">{{ allProperties.length }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Body ── -->
+  <div class="adm-body">
+    <div class="adm-content-wrap">
+
+      <!-- Toast -->
+      <div class="adm-toast" *ngIf="toastMsg" [class.adm-toast--err]="toastIsError">
+        {{ toastMsg }}
+      </div>
+
+      <!-- ══ Tab: Pending Owners ══ -->
+      <section class="adm-section" *ngIf="activeTab === 'owners'">
+        <div class="adm-sec-hd">
+          <div class="adm-sec-hd-left">
+            <div class="adm-sec-bar adm-sec-bar--amber"></div>
+            <span class="adm-sec-title">Pending Owner Approvals</span>
+            <span class="adm-badge adm-badge--amber" *ngIf="pendingOwners.length > 0">{{ pendingOwners.length }}</span>
+          </div>
+        </div>
+
+        <div class="adm-state" *ngIf="loading">
+          <div class="adm-spin"></div><span>Loading…</span>
+        </div>
+        <div class="adm-empty" *ngIf="!loading && pendingOwners.length === 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          No pending owner approvals
+        </div>
+
+        <div class="adm-owner-grid">
+          <div class="adm-owner-card" *ngFor="let owner of pendingOwners">
+            <div class="adm-owner-card-left">
+              <div class="adm-avatar">{{ owner.name?.charAt(0)?.toUpperCase() || 'O' }}</div>
+              <div>
+                <p class="adm-owner-name">{{ owner.name }}</p>
+                <p class="adm-owner-meta">{{ owner.email }}</p>
+                <p class="adm-owner-meta">License: {{ owner.licenseNo }}</p>
+                <span class="adm-chip adm-chip--pending">Pending</span>
+              </div>
+            </div>
+            <div class="adm-owner-card-right">
+              <button class="adm-btn adm-btn--green" (click)="approveOwner(owner._id)">Approve</button>
+              <button class="adm-btn adm-btn--outline-red" (click)="rejectOwner(owner._id)">Reject</button>
+              <button class="adm-btn-icon" (click)="removeOwner(owner._id)" title="Remove permanently">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Tab: Pending Properties ══ -->
+      <section class="adm-section" *ngIf="activeTab === 'pending'">
+        <div class="adm-sec-hd">
+          <div class="adm-sec-hd-left">
+            <div class="adm-sec-bar adm-sec-bar--blue"></div>
+            <span class="adm-sec-title">Pending Property Approvals</span>
+            <span class="adm-badge adm-badge--blue" *ngIf="pendingProperties.length > 0">{{ pendingProperties.length }}</span>
+          </div>
+        </div>
+
+        <div class="adm-state" *ngIf="loadingProps">
+          <div class="adm-spin"></div><span>Loading…</span>
+        </div>
+        <div class="adm-empty" *ngIf="!loadingProps && pendingProperties.length === 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          No pending property approvals
+        </div>
+
+        <div class="adm-prop-grid">
+          <div class="adm-prop-card" *ngFor="let prop of pendingProperties">
+            <div class="adm-prop-thumb" *ngIf="prop.src">
+              <img [src]="prop.src" [alt]="prop.homeName" />
+            </div>
+            <div class="adm-prop-thumb adm-prop-thumb--empty" *ngIf="!prop.src">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="adm-prop-body">
+              <div class="adm-prop-top">
+                <span class="adm-prop-name">{{ prop.homeName }}</span>
+                <span class="adm-chip adm-chip--pending">Pending</span>
+              </div>
+              <div class="adm-prop-tags">
+                <span class="adm-tag">{{ prop.location }}</span>
+                <span class="adm-tag">{{ prop.bedrooms }} bed</span>
+                <span class="adm-tag">{{ prop.bathrooms }} bath</span>
+                <span class="adm-tag">{{ prop.type }}</span>
+              </div>
+              <p class="adm-prop-price">{{ prop.price }}</p>
+              <p class="adm-prop-desc">{{ prop.description }}</p>
+              <p class="adm-prop-owner">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                {{ prop.ownerName }} · {{ prop.ownerEmail }}
+              </p>
+              <div class="adm-prop-actions">
+                <button class="adm-btn adm-btn--green" (click)="approveProperty(prop._id)">Approve</button>
+                <button class="adm-btn adm-btn--outline-red" (click)="rejectProperty(prop._id)">Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Tab: All Listings ══ -->
+      <section class="adm-section" *ngIf="activeTab === 'all'">
+        <div class="adm-sec-hd adm-sec-hd--split">
+          <div class="adm-sec-hd-left">
+            <div class="adm-sec-bar adm-sec-bar--purple"></div>
+            <span class="adm-sec-title">All Listings</span>
+            <span class="adm-badge adm-badge--purple">{{ filteredProperties.length }}</span>
+          </div>
+          <div class="adm-filters">
+            <button
+              *ngFor="let tab of filterTabs"
+              class="adm-filter"
+              [class.adm-filter--on]="activeFilter === tab.value"
+              (click)="setFilter(tab.value)">
+              {{ tab.label }}
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-state" *ngIf="loadingAll">
+          <div class="adm-spin"></div><span>Loading…</span>
+        </div>
+        <div class="adm-empty" *ngIf="!loadingAll && filteredProperties.length === 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          No properties match this filter
+        </div>
+
+        <div class="adm-table-scroll" *ngIf="!loadingAll && filteredProperties.length > 0">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Location</th>
+                <th>Owner</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prop of filteredProperties">
+                <td>
+                  <div class="adm-tbl-prop">
+                    <div class="adm-tbl-thumb" *ngIf="prop.src">
+                      <img [src]="prop.src" [alt]="prop.homeName" />
+                    </div>
+                    <div class="adm-tbl-thumb adm-tbl-thumb--empty" *ngIf="!prop.src">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                    </div>
+                    <div>
+                      <p class="adm-tbl-name">{{ prop.homeName }}</p>
+                      <p class="adm-tbl-sub">{{ prop.bedrooms }}bd · {{ prop.bathrooms }}ba · {{ prop.type }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="adm-tbl-muted">{{ prop.location }}</td>
+                <td>
+                  <p class="adm-tbl-owner">{{ prop.ownerName }}</p>
+                  <p class="adm-tbl-owner-email">{{ prop.ownerEmail }}</p>
+                </td>
+                <td class="adm-tbl-price">{{ prop.price }}</td>
+                <td>
+                  <span [class]="'adm-chip adm-chip--' + prop.status">{{ prop.status }}</span>
+                </td>
+                <td>
+                  <div class="adm-tbl-acts">
+                    <button class="adm-tbl-btn adm-tbl-btn--green" *ngIf="prop.status !== 'approved'" (click)="approveProperty(prop._id)" title="Approve">✓</button>
+                    <button class="adm-tbl-btn adm-tbl-btn--red" *ngIf="prop.status !== 'rejected'" (click)="rejectProperty(prop._id)" title="Reject">✕</button>
+                    <button class="adm-tbl-btn adm-tbl-btn--ghost" (click)="deleteProperty(prop._id, prop.homeName)" title="Delete">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</div>

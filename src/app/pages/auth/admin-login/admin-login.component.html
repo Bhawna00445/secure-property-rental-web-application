@@ -1,0 +1,88 @@
+<!-- Bubbles Background -->
+<ul class="bg-bubbles">
+  <li></li><li></li><li></li><li></li><li></li>
+  <li></li><li></li><li></li><li></li><li></li>
+</ul>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <!-- Header -->
+    <div class="card-header-section">
+      <div class="icon-badge">🛡️</div>
+      <p class="portal-label">Restricted Access</p>
+      <h1 class="card-title">Admin Control Panel</h1>
+      <p class="card-subtitle">Authorized personnel only</p>
+    </div>
+
+    <!-- Warning -->
+    <div class="warning-box">
+      ⚠️ All login attempts are monitored and logged
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" *ngIf="errorMsg">
+      🚫 {{ errorMsg }}
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="admin@realestate.com"
+          required
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="••••••••••••"
+            required
+            class="form-input"
+          />
+          <button type="button" class="toggle-btn" (click)="togglePassword()">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Admin Secret Code</label>
+        <input
+          type="password"
+          [(ngModel)]="adminCode"
+          name="adminCode"
+          placeholder="Enter secret admin code"
+          required
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="loading">
+        {{ loading ? 'Authenticating...' : 'Access Admin Panel' }}
+      </button>
+
+    </form>
+
+    <!-- Other Portals -->
+    <div class="other-portals">
+      <p class="portal-divider-label">OTHER PORTALS</p>
+      <div class="portal-links">
+        <a routerLink="/login" class="portal-link">User Login</a>
+        <a routerLink="/owner/login" class="portal-link">Owner Login</a>
+      </div>
+    </div>
+
+  </div>
+</div>
